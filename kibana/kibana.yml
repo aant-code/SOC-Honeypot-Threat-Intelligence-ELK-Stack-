@@ -1,0 +1,8 @@
+server.name: kibana
+server.host: "0.0.0.0"
+elasticsearch.hosts: [ "http://elasticsearch:9200" ]
+xpack.encryptedSavedObjects.encryptionKey: "CHANGE_ME_TO_SOMETHING_RANDOM_AND_SECURE"
+xpack.reporting.encryptionKey: "CHANGE_ME_TO_SOMETHING_RANDOM_AND_SECURE"
+xpack.security.encryptionKey: "CHANGE_ME_TO_SOMETHING_RANDOM_AND_SECURE"
+elasticsearch.username: "CHANGE_ME_TO_SOMETHING_RANDOM_AND_SECURE"
+elasticsearch.password: "CHANGE_ME_TO_SOMETHING_RANDOM_AND_SECURE"

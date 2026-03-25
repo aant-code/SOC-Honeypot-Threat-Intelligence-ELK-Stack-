@@ -1,0 +1,14 @@
+filebeat.inputs:
+- type: filestream
+  id: cowrie-json-logs
+  enabled: true
+  paths:
+    - /cowrie_logs/log/cowrie/cowrie.json
+  
+  ignore_older: 72h
+
+
+output.logstash:
+  hosts: ["logstash:5044"]
+
+logging.level: info
