@@ -8,7 +8,7 @@
 
 ## Présentation du Projet
 
-Ce projet est une infrastructure complète de **Security Operations Center (SOC)** conçue pour capturer, analyser et cartographier en temps réel des cyberattaques (Brute-force SSH) issues d'Internet.
+Ce projet est une infrastructure de **Security Operations Center (SOC)** conçue pour capturer, analyser et cartographier en temps réel des cyberattaques (Brute-force SSH) issues d'Internet.
 
 L'architecture s'appuie sur un Honeypot (Leurre) couplé à la puissance de la **Stack ELK (Elasticsearch, Logstash, Kibana)**.
 
@@ -21,11 +21,45 @@ Le dashboard Kibana a été pensé pour répondre aux exigences du framework am�
 
 ## Architecture Technique
 
-1. **Cowrie (Honeypot SSH) :** Écoute sur le port 22 public et simule un serveur Linux vulnérable pour piéger les botnets.
-2. **Filebeat (Shipper) :** Lit les logs JSON générés par Cowrie en temps réel.
-3. **Logstash (Parser/Enricher) :** Reçoit les logs, les parse, et utilise le module `geoip` pour identifier l'origine géographique des attaquants.
-4. **Elasticsearch (Database) :** Stocke et indexe les événements de sécurité (Sécurisé via X-Pack).
-5. **Kibana (Dashboard) :** Visualise les données.
+```
+Internet (attaquants)
+        │
+        ▼ port 22
+┌───────────────┐
+│    Cowrie     │  Honeypot SSH — simule un serveur Linux vulnérable
+│  (honeypot)   │  Génère des logs JSON par événement (connexion, commande, etc.)
+└──────┬────────┘
+       │ logs JSON
+       ▼
+┌───────────────┐
+│   Filebeat    │  Lit et transmet les logs en temps réel
+│   (shipper)   │
+└──────┬────────┘
+       │
+       ▼
+┌───────────────┐
+│   Logstash    │  Parse les logs + enrichissement GeoIP (origine des attaquants)
+│ (parser/enri.)│
+└──────┬────────┘
+       │
+       ▼
+┌───────────────┐
+│ Elasticsearch │  Stocke et indexe les événements (sécurisé via X-Pack)
+│  (database)   │
+└──────┬────────┘
+       │
+       ▼
+┌───────────────┐
+│    Kibana     │  Visualisation — dashboard SOC temps réel
+│  (dashboard)  │
+└───────────────┘
+```
+
+1. **Cowrie (honeypot SSH) :** Écoute sur le port 22 public et simule un serveur Linux vulnérable pour piéger les botnets.
+2. **Filebeat (shipper) :** Lit les logs JSON générés par Cowrie en temps réel.
+3. **Logstash (parser/enricher) :** Reçoit les logs, les parse, et utilise le module `geoip` pour identifier l'origine géographique des attaquants.
+4. **Elasticsearch (database) :** Stocke et indexe les événements de sécurité (sécurisé via X-Pack).
+5. **Kibana (dashboard) :** Visualise les données.
 
 ---
 
